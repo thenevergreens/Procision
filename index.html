@@ -203,6 +203,7 @@ fieldset label{display:flex;align-items:center;gap:8px;font-weight:400;min-heigh
   <form class="quick" id="qf" novalidate>
     <h2>Request an estimate</h2>
     <p>Tell us what the house needs. We'll call you back.</p>
+    <p>Or email <a href="mailto:austin@procisionspecialty.com">austin@procisionspecialty.com</a></p>
     <label>Name<input name="name" autocomplete="name"></label>
     <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
     <label>What needs work?<select name="type" class="types"><option value="">Choose one</option></select></label>
@@ -277,7 +278,6 @@ fieldset label{display:flex;align-items:center;gap:8px;font-weight:400;min-heigh
     <div class="box"><h3>Call us</h3><a class="tel" href="tel:+12515017366">251-501-RENO (7366)</a></div>
     <div class="box"><h3>Email us</h3><p><a class="em" id="emlink" href="#"></a></p></div>
     <div class="box"><h3>Office</h3><p>1455 Montlimar Drive<br>Mobile, AL 36609</p></div>
-    <p class="flag" id="cflag"><b>Before going live:</b> the email is a placeholder. Add the real one.</p>
   </aside>
 </div></section>
 </div>
@@ -293,7 +293,7 @@ fieldset label{display:flex;align-items:center;gap:8px;font-weight:400;min-heigh
 
 <script>
 {
-const EMAILS = {r:"your-email@procisionrestoration.com", c:"marty@procisionspecialty.com"}; // r is a PLACEHOLDER
+const EMAILS = {r:"austin@procisionspecialty.com", c:"marty@procisionspecialty.com"}; 
 let EMAIL = EMAILS.r;
 const d8 = ["Hollow metal doors and frames","Wood doors","Specialty doors","Overhead coiling doors","Rolling steel doors","Door hardware","Hurricane and impact-rated openings"];
 const d9 = ["Metal stud framing","Drywall hanging and finishing","Acoustical and suspended ceilings","Commercial painting"];
@@ -414,7 +414,7 @@ function route(){
   } else if (h === "contact") {
     EMAIL = EMAILS[division]; setEmail();
     document.getElementById("cl").textContent = division === "c" ? "Send us the project, the scope and your bid date, or attach the door and hardware schedule in your email. We'll get back to you with pricing." : "Tell us a little about the house and what it needs. We'll call or email you back to set up a walkthrough.";
-    document.getElementById("cflag").hidden = division === "c";
+    
     if (division === "c" && !pre) pre = "Commercial project";
     if (division === "r" && pre === "Commercial project") { pre = ""; document.querySelectorAll("#f .types").forEach(s => { if (s.value === "Commercial project") s.value = ""; }); }
     if (pre) document.querySelectorAll("#f .types").forEach(s => s.value = pre);
